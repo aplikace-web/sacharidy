@@ -54,6 +54,9 @@ h1{margin:0 0 4px;font-size:26px;line-height:1.1;font-weight:800}
 #rz .ag button{width:52px;height:52px;border-radius:12px;border:2px solid var(--blue);background:var(--bg);font-size:26px;font-weight:700;cursor:pointer}
 #rz .ag input{width:80px;height:52px;border:2px solid var(--blue);border-radius:12px;text-align:center;font-size:24px;font-weight:700;background:var(--bg)}
 #rz .ag .u{font-size:17px;color:var(--mut)}
+#rz .rng{margin:0 0 12px;padding:8px 12px;border-radius:10px;background:var(--soft);font-size:16px}#rz .rng b{color:var(--blue)}
+#rz .out{display:block;margin-top:6px;padding:10px 12px;border-radius:10px;background:light-dark(#fdecec,#3a1a1c);border-left:4px solid #b4232a;font-size:15px;color:var(--ink)}
+#rz .tot .out b{font-size:inherit;color:inherit}
 #rz .tot{font-size:16px;margin:0 0 10px}#rz .tot b{font-size:24px;color:var(--acc)}
 #rz table{width:100%;border-collapse:collapse;font-size:16px}
 #rz th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:6px 4px;border-bottom:2px solid var(--line)}
@@ -76,7 +79,7 @@ document.getElementById('pinf').addEventListener('submit',e=>{e.preventDefault()
 <p class="priv">🔒 Soukromá pomůcka pro jednu rodinu. Není určena k léčbě jiných osob – řiďte se pokyny svého diabetologa.</p>
 <h1>Kolik sacharidů?</h1>
 <p class="rule">Napište jídlo, ťukněte na něj a zadejte váhu. Výsledek = gramy sacharidů do pumpy. (1 VJ = 10 g sacharidů)</p>
-<p class="tip"><b>Doma</b> používejte váhu Sencor nebo Kalorické tabulky, <b>u balených věcí</b> údaj na štítku. Tahle stránka je na přílohy, ovoce, školní obědy a <b class="hl">odhad bez váhy!</b></p>
+<p class="tip"><b>Doma</b> používejte váhu Sencor nebo Kalorické tabulky, <b>u balených věcí</b> údaj na štítku. Tahle stránka je na <b class="hl">odhad bez váhy!</b></p>
 <button type="button" class="rzb" id="rzo">📋 Orientační rozpis sacharidů na den</button>
 </div></header>
 <div class="sbar" id="sbar"><div class="in"><div class="qw"><input id="q" type="search" placeholder="Hledat: rohlík, rýže, jablko…" autocomplete="off" enterkeyhint="search" aria-label="Hledat potravinu"><button type="button" id="qx" aria-label="Smazat hledání" hidden>✕</button></div></div></div>
@@ -134,14 +137,15 @@ footer{max-width:720px;margin:auto;padding:0 16px 30px;color:var(--mut);font-siz
 </style>
 <main><div class="cnt" id="cnt"></div><div id="list"></div></main>
 <dialog id="rz" aria-labelledby="rzt"><div class="rh"><h2 id="rzt">Orientační rozpis na den</h2><button type="button" id="rzc" aria-label="Zavřít">✕</button></div><div class="rb">
+<p class="rng">Rozpis je jen pro děti <b>od 3 do 12 let</b>.</p>
 <label for="rza" style="font-size:14px;color:var(--mut)">Věk</label>
 <div class="ag"><button type="button" data-d="-12" aria-label="Ubrat rok">−</button><input id="rza" type="text" inputmode="numeric" aria-label="Roky"><button type="button" data-d="12" aria-label="Přidat rok">+</button><span class="u">let</span></div>
 <div class="ag"><button type="button" data-d="-1" aria-label="Ubrat měsíc">−</button><input id="rzm" type="text" inputmode="numeric" aria-label="Měsíce"><button type="button" data-d="1" aria-label="Přidat měsíc">+</button><span class="u">měsíců</span></div>
 <p class="tot" id="rzs"></p>
-<div class="gap"><b>⏱ Rozestup mezi jídly</b><ul><li>Jezte v pravidelných časech, mezi jídly nechte <b>asi 2–3 hodiny</b>.</li><li><b>Mezi jídly nezobat.</b> Průběžné uždibování ztěžuje odhad cukru i bolusů.</li><li>Jedno jídlo ať netrvá déle než asi 20 minut.</li></ul><b>⚠ Rozestupy, časy i načasování bolusu si ověřte u diabetologa</b> – řídí se nastavením pumpy a režimem dítěte.</div>
-<table><thead><tr><th>Jídlo</th><th class="n">VJ</th><th class="n">Sacharidy</th></tr></thead><tbody id="rzb"></tbody></table>
+<div class="gap"><b>⏱ Rozestup mezi jídly</b><ul><li>Jezte v pravidelných časech, mezi jídly nechte <b>asi 2–3 hodiny</b>.</li><li><b>Mezi jídly nezobat.</b> Průběžné uždibování ztěžuje odhad cukru i bolusů.</li><li>Jedno jídlo ať netrvá déle než asi 20 minut.</li></ul><b>⚠ Rozestupy, časy i načasování bolusu si ověřte u diabetologa</b> – řídí se nastavením pumpy a denním režimem.</div>
+<table id="rztb"><thead><tr><th>Jídlo</th><th class="n">VJ</th><th class="n">Sacharidy</th></tr></thead><tbody id="rzb"></tbody></table>
 <div class="own">Diabetolog určil jiný počet? Zadejte VJ na den:<input id="rzv" type="text" inputmode="decimal" aria-label="Vlastní počet VJ na den">VJ <span id="rzh"></span></div>
-<p class="nt">Výchozí počet podle věku: <b>10 VJ + 1 VJ za každý rok</b> (edukační materiál FN Motol), měsíce se započítají poměrně a výsledek se zaokrouhlí na ½ VJ. Váha, výška a pohyb ho jen dolaďují – drobnější dítě potřebuje méně, sportující víc. Je to jen orientační příklad, <b>konkrétní rozpis a dávky inzulinu určuje diabetolog.</b> 1 VJ = 10 g sacharidů. Časy jsou orientační pro školní den: hlavní jídla zhruba 4–7 hodin od sebe, svačiny asi 2–3 hodiny po hlavním jídle, 2. večeře před spaním (FN Motol). Pravidelná jídla bez průběžného ujídání doporučuje i mezinárodní dětská diabetologická společnost ISPAD (2022).</p>
+<p class="nt">Výchozí počet podle věku: <b>10 VJ + 1 VJ za každý rok</b> (edukační materiál FN Motol). Platí pro děti zhruba do 12 let – od puberty se potřeba liší podle pohlaví a růstu (u dívek roste asi do 13, u chlapců do 16 let), u malých dětí do 3 let je rozpis vždy individuální. Měsíce se započítají poměrně a výsledek se zaokrouhlí na ½ VJ. Váha, výška a pohyb ho jen dolaďují – drobnější dítě potřebuje méně, sportující víc. Je to jen orientační příklad, <b>konkrétní rozpis a dávky inzulinu určuje diabetolog.</b> 1 VJ = 10 g sacharidů. Časy jsou orientační pro školní den: hlavní jídla zhruba 4–7 hodin od sebe, svačiny asi 2–3 hodiny po hlavním jídle, 2. večeře před spaním (FN Motol). Pravidelná jídla bez průběžného ujídání doporučuje i mezinárodní dětská diabetologická společnost ISPAD (2022).</p>
 </div></dialog>
 <footer>Hodnoty vycházejí z tabulek výměnných jednotek od diabetologie, z brožury výměnných sacharidových jednotek a z údajů výrobců a průběžně je doplňujeme a upravujeme. Přílohy a ovoce se váží uvařené / celé. U baleného výrobku má přednost údaj „sacharidy“ na obalu. Položky označené ⚠ ověřit se liší od Databáze složení potravin ČR (nutridatabaze.cz) o více než 10 % – rozdíl ověřte u diabetoložky.</footer>
 <div id="plate"><div id="plist" hidden></div><div class="bar"><div class="sum" id="psum">Talíř je prázdný</div><button id="ptog" type="button">Talíř</button></div></div>
@@ -220,10 +224,11 @@ const RZ=[['Snídaně',.20,'7:00–8:00'],['Přesnídávka',.12,'10:00–10:30']
 let rzM=72,rzV='';try{rzM=+localStorage.getItem('rzM')||(+localStorage.getItem('rzA')||6)*12;rzV=localStorage.getItem('rzV')||''}catch(e){}
 const rzP=(n,a,b,c)=>n===1?a:n>1&&n<5?b:c;
 function rzR(){
- const own=num(rzV),y=Math.floor(rzM/12),m=rzM%12,tot=own>0?own:Math.min(Math.round((10+rzM/12)*2)/2,26);
+ const own=num(rzV),y=Math.floor(rzM/12),m=rzM%12,ok=own>0||(rzM>=36&&rzM<156),tot=own>0?own:Math.min(Math.round((10+rzM/12)*2)/2,26);
  let v=RZ.map(([n,p])=>Math.round(tot*p*2)/2);const d=tot-v.reduce((a,b)=>a+b,0);v[2]=Math.round((v[2]+d)*2)/2;
  $('rza').value=y;$('rzm').value=m;$('rzv').value=rzV;
  $('rzs').innerHTML=own>0?`Podle diabetologa: <b>${f(tot)} VJ</b> = ${f(tot*10)} g sacharidů za den`:`Pro ${y} ${rzP(y,'rok','roky','let')}${m?` a ${m} ${rzP(m,'měsíc','měsíce','měsíců')}`:''}: asi <b>${f(tot)} VJ</b> = ${f(tot*10)} g sacharidů za den`;
+ $('rztb').hidden=!ok;if(!ok)$('rzs').innerHTML=`<span class="out">⚠ Pro věk ${y} ${rzP(y,'rok','roky','let')} se orientační rozpis nepočítá – platí jen pro děti od 3 do 12 let. <b>Počet VJ na den určí diabetolog</b>, můžete ho zadat níže.</span>`;
  $('rzh').textContent=own>0?'(vymažte pro výpočet podle věku)':'';
  $('rzb').innerHTML=RZ.map(([n,,t],k)=>`<tr><td>${n}<small class="tm">${t}</small></td><td class="n">${f(v[k])} VJ</td><td class="n"><b>${f(v[k]*10)} g</b></td></tr>`).join('')+`<tr class="sm"><td>Celkem</td><td class="n">${f(tot)} VJ</td><td class="n">${f(tot*10)} g</td></tr>`;
  try{localStorage.setItem('rzM',rzM);localStorage.setItem('rzV',rzV)}catch(e){}
