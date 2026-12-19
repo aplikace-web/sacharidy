@@ -2,6 +2,7 @@
 <html lang="cs"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <title>Kolik sacharidů</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -23,6 +24,11 @@ button,input{font:inherit;color:inherit}
 header{background:var(--blue);color:#fff;padding:18px 16px 4px}
 header .in,.sbar .in,.band .chips{max-width:720px;margin:auto}
 h1{margin:0 0 4px;font-size:26px;line-height:1.1;font-weight:800}
+#pin{position:fixed;inset:0;z-index:50;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;padding:20px}#pin[hidden]{display:none}
+#pin .pbx{width:100%;max-width:340px;text-align:center}#pin h2{margin:6px 0 4px;font-size:24px}#pin p{margin:0 0 16px;font-size:14px;opacity:.9}
+#pin input{width:100%;height:56px;border:0;border-radius:14px;text-align:center;font-size:26px;letter-spacing:6px;background:#fff;color:#10202f;margin-bottom:12px}
+#pin button{width:100%;height:52px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-size:18px;font-weight:700;cursor:pointer}#pin .pe{margin:12px 0 0;font-weight:700;opacity:1}
+.priv{margin:0 0 10px;padding:6px 10px;border-radius:8px;background:rgba(0,0,0,.22);font-size:13px;line-height:1.35}
 .rule{margin:0 0 8px;font-size:14px;opacity:.9}
 .tip{margin:0 0 8px;font-size:14px;line-height:1.4;background:rgba(255,255,255,.14);border-left:4px solid var(--acc);border-radius:8px;padding:10px 12px}
 .hl{background:var(--acc);color:#fff;padding:1px 6px;border-radius:5px;white-space:nowrap}
@@ -52,14 +58,22 @@ h1{margin:0 0 4px;font-size:26px;line-height:1.1;font-weight:800}
 #rz table{width:100%;border-collapse:collapse;font-size:16px}
 #rz th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:6px 4px;border-bottom:2px solid var(--line)}
 #rz td{padding:10px 4px;border-bottom:1px solid var(--line)}
+#rz .tm{display:block;font-size:14px;color:var(--mut);margin-top:1px}
 #rz td.n,#rz th.n{text-align:right;white-space:nowrap}
 #rz td b{color:var(--blue);font-size:18px}
 #rz tr.sm td{font-weight:800;border-bottom:0}
+#rz .gap{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:light-dark(#fff3e6,#3a2a15);border-left:4px solid var(--acc);font-size:15px;line-height:1.45}#rz .gap ul{margin:6px 0 8px;padding-left:20px}#rz .gap li{margin:3px 0}
 #rz .own{margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:14px}
 #rz .own input{width:70px;height:40px;margin:0 6px;border:2px solid var(--blue);border-radius:10px;text-align:center;font-size:18px;font-weight:700;background:var(--bg)}
 #rz .nt{margin-top:12px;font-size:13px;color:var(--mut);line-height:1.45}
 </style>
+<div id="pin" hidden><form id="pinf" class="pbx" autocomplete="off"><div style="font-size:40px">🔒</div><h2>Zadejte PIN</h2><p>Soukromá pomůcka pro jednu rodinu.</p><input id="pini" type="password" inputmode="numeric" pattern="[0-9]*" aria-label="PIN" autocomplete="off"><button type="submit">Odemknout</button><p id="pine" class="pe" hidden>Špatný PIN, zkuste to znovu.</p></form></div>
+<script>(()=>{const H=(str,seed)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)};
+const K='28vm375lom4',g=document.getElementById('pin');let ok=false;try{ok=localStorage.getItem('pinOK')===K}catch(e){}
+if(ok)return;g.hidden=false;document.documentElement.style.overflow='hidden';setTimeout(()=>document.getElementById('pini').focus(),100);
+document.getElementById('pinf').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('pini');if(H(i.value.trim(),7)===K){try{localStorage.setItem('pinOK',K)}catch(x){}g.remove();document.documentElement.style.overflow=''}else{document.getElementById('pine').hidden=false;i.value='';i.focus()}});})()</script>
 <header><div class="in">
+<p class="priv">🔒 Soukromá pomůcka pro jednu rodinu. Není určena k léčbě jiných osob – řiďte se pokyny svého diabetologa.</p>
 <h1>Kolik sacharidů?</h1>
 <p class="rule">Napište jídlo, ťukněte na něj a zadejte váhu. Výsledek = gramy sacharidů do pumpy. (1 VJ = 10 g sacharidů)</p>
 <p class="tip"><b>Doma</b> používejte váhu Sencor nebo Kalorické tabulky, <b>u balených věcí</b> údaj na štítku. Tahle stránka je na přílohy, ovoce, školní obědy a <b class="hl">odhad bez váhy!</b></p>
@@ -120,13 +134,14 @@ footer{max-width:720px;margin:auto;padding:0 16px 30px;color:var(--mut);font-siz
 </style>
 <main><div class="cnt" id="cnt"></div><div id="list"></div></main>
 <dialog id="rz" aria-labelledby="rzt"><div class="rh"><h2 id="rzt">Orientační rozpis na den</h2><button type="button" id="rzc" aria-label="Zavřít">✕</button></div><div class="rb">
-<label for="rza" style="font-size:14px;color:var(--mut)">Věk dítěte</label>
+<label for="rza" style="font-size:14px;color:var(--mut)">Věk</label>
 <div class="ag"><button type="button" data-d="-12" aria-label="Ubrat rok">−</button><input id="rza" type="text" inputmode="numeric" aria-label="Roky"><button type="button" data-d="12" aria-label="Přidat rok">+</button><span class="u">let</span></div>
 <div class="ag"><button type="button" data-d="-1" aria-label="Ubrat měsíc">−</button><input id="rzm" type="text" inputmode="numeric" aria-label="Měsíce"><button type="button" data-d="1" aria-label="Přidat měsíc">+</button><span class="u">měsíců</span></div>
 <p class="tot" id="rzs"></p>
+<div class="gap"><b>⏱ Rozestup mezi jídly</b><ul><li>Jezte v pravidelných časech, mezi jídly nechte <b>asi 2–3 hodiny</b>.</li><li><b>Mezi jídly nezobat.</b> Průběžné uždibování ztěžuje odhad cukru i bolusů.</li><li>Jedno jídlo ať netrvá déle než asi 20 minut.</li></ul><b>⚠ Rozestupy, časy i načasování bolusu si ověřte u diabetologa</b> – řídí se nastavením pumpy a režimem dítěte.</div>
 <table><thead><tr><th>Jídlo</th><th class="n">VJ</th><th class="n">Sacharidy</th></tr></thead><tbody id="rzb"></tbody></table>
 <div class="own">Diabetolog určil jiný počet? Zadejte VJ na den:<input id="rzv" type="text" inputmode="decimal" aria-label="Vlastní počet VJ na den">VJ <span id="rzh"></span></div>
-<p class="nt">Výchozí počet podle věku: <b>10 VJ + 1 VJ za každý rok</b> (edukační materiál FN Motol), měsíce se započítají poměrně a výsledek se zaokrouhlí na ½ VJ. Váha, výška a pohyb ho jen dolaďují – drobnější dítě potřebuje méně, sportující víc. Je to jen orientační příklad, <b>konkrétní rozpis a dávky inzulinu určuje diabetolog.</b> 1 VJ = 10 g sacharidů.</p>
+<p class="nt">Výchozí počet podle věku: <b>10 VJ + 1 VJ za každý rok</b> (edukační materiál FN Motol), měsíce se započítají poměrně a výsledek se zaokrouhlí na ½ VJ. Váha, výška a pohyb ho jen dolaďují – drobnější dítě potřebuje méně, sportující víc. Je to jen orientační příklad, <b>konkrétní rozpis a dávky inzulinu určuje diabetolog.</b> 1 VJ = 10 g sacharidů. Časy jsou orientační pro školní den: hlavní jídla zhruba 4–7 hodin od sebe, svačiny asi 2–3 hodiny po hlavním jídle, 2. večeře před spaním (FN Motol). Pravidelná jídla bez průběžného ujídání doporučuje i mezinárodní dětská diabetologická společnost ISPAD (2022).</p>
 </div></dialog>
 <footer>Hodnoty vycházejí z tabulek výměnných jednotek od diabetologie, z brožury výměnných sacharidových jednotek a z údajů výrobců a průběžně je doplňujeme a upravujeme. Přílohy a ovoce se váží uvařené / celé. U baleného výrobku má přednost údaj „sacharidy“ na obalu. Položky označené ⚠ ověřit se liší od Databáze složení potravin ČR (nutridatabaze.cz) o více než 10 % – rozdíl ověřte u diabetoložky.</footer>
 <div id="plate"><div id="plist" hidden></div><div class="bar"><div class="sum" id="psum">Talíř je prázdný</div><button id="ptog" type="button">Talíř</button></div></div>
@@ -201,7 +216,7 @@ $('plate').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(b.dataset.clr){plate=[];save();renderPlate()}});
 addEventListener('resize',sh);
 if(/netlify\.app$/.test(location.hostname))document.body.classList.add('nf');
-const RZ=[['Snídaně',.20],['Přesnídávka',.12],['Oběd',.27],['Svačina',.12],['Večeře',.20],['2. večeře',.09]];
+const RZ=[['Snídaně',.20,'6:30–7:30'],['Přesnídávka',.12,'9:30–10:00'],['Oběd',.27,'11:30–12:30'],['Svačina',.12,'14:30–15:30'],['Večeře',.20,'17:30–18:30'],['2. večeře',.09,'20:00–20:30']];
 let rzM=72,rzV='';try{rzM=+localStorage.getItem('rzM')||(+localStorage.getItem('rzA')||6)*12;rzV=localStorage.getItem('rzV')||''}catch(e){}
 const rzP=(n,a,b,c)=>n===1?a:n>1&&n<5?b:c;
 function rzR(){
@@ -210,7 +225,7 @@ function rzR(){
  $('rza').value=y;$('rzm').value=m;$('rzv').value=rzV;
  $('rzs').innerHTML=own>0?`Podle diabetologa: <b>${f(tot)} VJ</b> = ${f(tot*10)} g sacharidů za den`:`Pro ${y} ${rzP(y,'rok','roky','let')}${m?` a ${m} ${rzP(m,'měsíc','měsíce','měsíců')}`:''}: asi <b>${f(tot)} VJ</b> = ${f(tot*10)} g sacharidů za den`;
  $('rzh').textContent=own>0?'(vymažte pro výpočet podle věku)':'';
- $('rzb').innerHTML=RZ.map(([n],k)=>`<tr><td>${n}</td><td class="n">${f(v[k])} VJ</td><td class="n"><b>${f(v[k]*10)} g</b></td></tr>`).join('')+`<tr class="sm"><td>Celkem</td><td class="n">${f(tot)} VJ</td><td class="n">${f(tot*10)} g</td></tr>`;
+ $('rzb').innerHTML=RZ.map(([n,,t],k)=>`<tr><td>${n}<small class="tm">${t}</small></td><td class="n">${f(v[k])} VJ</td><td class="n"><b>${f(v[k]*10)} g</b></td></tr>`).join('')+`<tr class="sm"><td>Celkem</td><td class="n">${f(tot)} VJ</td><td class="n">${f(tot*10)} g</td></tr>`;
  try{localStorage.setItem('rzM',rzM);localStorage.setItem('rzV',rzV)}catch(e){}
 }
 $('rzo').addEventListener('click',()=>{rzR();$('rz').showModal()});
