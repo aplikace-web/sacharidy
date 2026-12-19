@@ -1,0 +1,12 @@
+Kolik sacharidů – webová aplikace pro iPhone
+
+1) Na počítači otevřete https://app.netlify.com/drop
+   (případně si založte bezplatný účet, aby stránka nezmizela).
+2) Přetáhněte do okna celou rozbalenou složku "Kolik sacharidu".
+3) Dostanete adresu typu https://nazev.netlify.app – pošlete ji všem.
+4) Na iPhonu: otevřít adresu v Safari > Sdílet > Přidat na plochu.
+   Ikona "Sacharidy" se otevře jako aplikace přes celou obrazovku
+   a po prvním otevření funguje i bez internetu.
+
+Aktualizace: po úpravě stačí na Netlify nahrát novou verzi složky
+(Deploys > přetáhnout složku). Telefony si ji načtou samy.
