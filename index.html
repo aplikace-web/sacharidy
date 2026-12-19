@@ -121,11 +121,12 @@ footer{max-width:720px;margin:auto;padding:0 16px 30px;color:var(--mut);font-siz
 <main><div class="cnt" id="cnt"></div><div id="list"></div></main>
 <dialog id="rz" aria-labelledby="rzt"><div class="rh"><h2 id="rzt">Orientační rozpis na den</h2><button type="button" id="rzc" aria-label="Zavřít">✕</button></div><div class="rb">
 <label for="rza" style="font-size:14px;color:var(--mut)">Věk dítěte</label>
-<div class="ag"><button type="button" data-d="-1" aria-label="Ubrat rok">−</button><input id="rza" type="text" inputmode="numeric" aria-label="Věk v letech"><button type="button" data-d="1" aria-label="Přidat rok">+</button><span class="u">let</span></div>
+<div class="ag"><button type="button" data-d="-12" aria-label="Ubrat rok">−</button><input id="rza" type="text" inputmode="numeric" aria-label="Roky"><button type="button" data-d="12" aria-label="Přidat rok">+</button><span class="u">let</span></div>
+<div class="ag"><button type="button" data-d="-1" aria-label="Ubrat měsíc">−</button><input id="rzm" type="text" inputmode="numeric" aria-label="Měsíce"><button type="button" data-d="1" aria-label="Přidat měsíc">+</button><span class="u">měsíců</span></div>
 <p class="tot" id="rzs"></p>
 <table><thead><tr><th>Jídlo</th><th class="n">VJ</th><th class="n">Sacharidy</th></tr></thead><tbody id="rzb"></tbody></table>
 <div class="own">Diabetolog určil jiný počet? Zadejte VJ na den:<input id="rzv" type="text" inputmode="decimal" aria-label="Vlastní počet VJ na den">VJ <span id="rzh"></span></div>
-<p class="nt">Výchozí počet podle věku: <b>10 VJ + 1 VJ za každý rok</b> (edukační materiál FN Motol). Váha, výška a pohyb ho jen dolaďují – drobnější dítě potřebuje méně, sportující víc. Je to jen orientační příklad, <b>konkrétní rozpis a dávky inzulinu určuje diabetolog.</b> 1 VJ = 10 g sacharidů.</p>
+<p class="nt">Výchozí počet podle věku: <b>10 VJ + 1 VJ za každý rok</b> (edukační materiál FN Motol), měsíce se započítají poměrně a výsledek se zaokrouhlí na ½ VJ. Váha, výška a pohyb ho jen dolaďují – drobnější dítě potřebuje méně, sportující víc. Je to jen orientační příklad, <b>konkrétní rozpis a dávky inzulinu určuje diabetolog.</b> 1 VJ = 10 g sacharidů.</p>
 </div></dialog>
 <footer>Hodnoty vycházejí z tabulek výměnných jednotek od diabetologie, z brožury výměnných sacharidových jednotek a z údajů výrobců a průběžně je doplňujeme a upravujeme. Přílohy a ovoce se váží uvařené / celé. U baleného výrobku má přednost údaj „sacharidy“ na obalu. Položky označené ⚠ ověřit se liší od Databáze složení potravin ČR (nutridatabaze.cz) o více než 10 % – rozdíl ověřte u diabetoložky.</footer>
 <div id="plate"><div id="plist" hidden></div><div class="bar"><div class="sum" id="psum">Talíř je prázdný</div><button id="ptog" type="button">Talíř</button></div></div>
@@ -201,20 +202,22 @@ $('plate').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 addEventListener('resize',sh);
 if(/netlify\.app$/.test(location.hostname))document.body.classList.add('nf');
 const RZ=[['Snídaně',.20],['Přesnídávka',.12],['Oběd',.27],['Svačina',.12],['Večeře',.20],['2. večeře',.09]];
-let rzA=6,rzV='';try{rzA=+localStorage.getItem('rzA')||6;rzV=localStorage.getItem('rzV')||''}catch(e){}
+let rzM=72,rzV='';try{rzM=+localStorage.getItem('rzM')||(+localStorage.getItem('rzA')||6)*12;rzV=localStorage.getItem('rzV')||''}catch(e){}
+const rzP=(n,a,b,c)=>n===1?a:n>1&&n<5?b:c;
 function rzR(){
- const own=num(rzV),tot=own>0?own:Math.min(10+rzA,26);
+ const own=num(rzV),y=Math.floor(rzM/12),m=rzM%12,tot=own>0?own:Math.min(Math.round((10+rzM/12)*2)/2,26);
  let v=RZ.map(([n,p])=>Math.round(tot*p*2)/2);const d=tot-v.reduce((a,b)=>a+b,0);v[2]=Math.round((v[2]+d)*2)/2;
- $('rza').value=rzA;$('rzv').value=rzV;
- $('rzs').innerHTML=own>0?`Podle diabetologa: <b>${f(tot)} VJ</b> = ${f(tot*10)} g sacharidů za den`:`Pro ${rzA} ${rzA===1?'rok':rzA<5?'roky':'let'}: asi <b>${f(tot)} VJ</b> = ${f(tot*10)} g sacharidů za den`;
+ $('rza').value=y;$('rzm').value=m;$('rzv').value=rzV;
+ $('rzs').innerHTML=own>0?`Podle diabetologa: <b>${f(tot)} VJ</b> = ${f(tot*10)} g sacharidů za den`:`Pro ${y} ${rzP(y,'rok','roky','let')}${m?` a ${m} ${rzP(m,'měsíc','měsíce','měsíců')}`:''}: asi <b>${f(tot)} VJ</b> = ${f(tot*10)} g sacharidů za den`;
  $('rzh').textContent=own>0?'(vymažte pro výpočet podle věku)':'';
  $('rzb').innerHTML=RZ.map(([n],k)=>`<tr><td>${n}</td><td class="n">${f(v[k])} VJ</td><td class="n"><b>${f(v[k]*10)} g</b></td></tr>`).join('')+`<tr class="sm"><td>Celkem</td><td class="n">${f(tot)} VJ</td><td class="n">${f(tot*10)} g</td></tr>`;
- try{localStorage.setItem('rzA',rzA);localStorage.setItem('rzV',rzV)}catch(e){}
+ try{localStorage.setItem('rzM',rzM);localStorage.setItem('rzV',rzV)}catch(e){}
 }
 $('rzo').addEventListener('click',()=>{rzR();$('rz').showModal()});
 $('rzc').addEventListener('click',()=>$('rz').close());
-$('rz').addEventListener('click',e=>{if(e.target===$('rz'))$('rz').close();const b=e.target.closest('[data-d]');if(b){rzA=Math.max(1,Math.min(18,rzA+ +b.dataset.d));rzR()}});
-$('rza').addEventListener('change',e=>{const a=Math.round(num(e.target.value));if(a>=1&&a<=18)rzA=a;rzR()});
+$('rz').addEventListener('click',e=>{if(e.target===$('rz'))$('rz').close();const b=e.target.closest('[data-d]');if(b){rzM=Math.max(12,Math.min(216,rzM+ +b.dataset.d));rzR()}});
+$('rza').addEventListener('change',e=>{const a=Math.round(num(e.target.value));if(a>=1&&a<=18)rzM=a*12+rzM%12;rzR()});
+$('rzm').addEventListener('change',e=>{const a=Math.round(num(e.target.value));if(a>=0&&a<=11)rzM=Math.floor(rzM/12)*12+a;rzR()});
 $('rzv').addEventListener('input',e=>{rzV=e.target.value.trim();const c=$('rzv').selectionStart;rzR();try{$('rzv').setSelectionRange(c,c)}catch(x){}});
 sh();render();renderPlate();
 }</script><script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
