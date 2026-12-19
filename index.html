@@ -26,7 +26,7 @@ header .in,.sbar .in,.band .chips{max-width:720px;margin:auto}
 h1{margin:0 0 4px;font-size:26px;line-height:1.1;font-weight:800}
 #pin{position:fixed;inset:0;z-index:50;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;padding:20px}#pin[hidden]{display:none}
 #pin .pbx{width:100%;max-width:340px;text-align:center}#pin h2{margin:6px 0 4px;font-size:24px}#pin p{margin:0 0 16px;font-size:14px;opacity:.9}
-#pin input{width:100%;height:56px;border:0;border-radius:14px;text-align:center;font-size:26px;letter-spacing:6px;background:#fff;color:#10202f;margin-bottom:12px}
+#pin input{width:100%;height:56px;border:0;border-radius:14px;text-align:center;font-size:26px;letter-spacing:4px;background:#fff;color:#10202f;margin-bottom:12px}
 #pin button{width:100%;height:52px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-size:18px;font-weight:700;cursor:pointer}#pin .pe{margin:12px 0 0;font-weight:700;opacity:1}
 .priv{margin:0 0 10px;padding:6px 10px;border-radius:8px;background:rgba(0,0,0,.22);font-size:13px;line-height:1.35}
 .rule{margin:0 0 8px;font-size:14px;opacity:.9}
@@ -67,11 +67,11 @@ h1{margin:0 0 4px;font-size:26px;line-height:1.1;font-weight:800}
 #rz .own input{width:70px;height:40px;margin:0 6px;border:2px solid var(--blue);border-radius:10px;text-align:center;font-size:18px;font-weight:700;background:var(--bg)}
 #rz .nt{margin-top:12px;font-size:13px;color:var(--mut);line-height:1.45}
 </style>
-<div id="pin" hidden><form id="pinf" class="pbx" autocomplete="off"><div style="font-size:40px">🔒</div><h2>Zadejte PIN</h2><p>Soukromá pomůcka pro jednu rodinu.</p><input id="pini" type="password" inputmode="numeric" pattern="[0-9]*" aria-label="PIN" autocomplete="off"><button type="submit">Odemknout</button><p id="pine" class="pe" hidden>Špatný PIN, zkuste to znovu.</p></form></div>
+<div id="pin" hidden><form id="pinf" class="pbx" autocomplete="off"><div style="font-size:40px">🔒</div><h2>Zadejte heslo</h2><p>Soukromá pomůcka pro jednu rodinu.</p><input id="pini" type="password" aria-label="Heslo" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="submit">Odemknout</button><p id="pine" class="pe" hidden>Špatné heslo, zkuste to znovu.</p></form></div>
 <script>(()=>{const H=(str,seed)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)};
-const K='28vm375lom4',g=document.getElementById('pin');let ok=false;try{ok=localStorage.getItem('pinOK')===K}catch(e){}
+const K='27mp15rfxbi',g=document.getElementById('pin');let ok=false;try{ok=localStorage.getItem('pinOK')===K}catch(e){}
 if(ok)return;g.hidden=false;document.documentElement.style.overflow='hidden';setTimeout(()=>document.getElementById('pini').focus(),100);
-document.getElementById('pinf').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('pini');if(H(i.value.trim(),7)===K){try{localStorage.setItem('pinOK',K)}catch(x){}g.remove();document.documentElement.style.overflow=''}else{document.getElementById('pine').hidden=false;i.value='';i.focus()}});})()</script>
+document.getElementById('pinf').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('pini');if(H(i.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),7)===K){try{localStorage.setItem('pinOK',K)}catch(x){}g.remove();document.documentElement.style.overflow=''}else{document.getElementById('pine').hidden=false;i.value='';i.focus()}});})()</script>
 <header><div class="in">
 <p class="priv">🔒 Soukromá pomůcka pro jednu rodinu. Není určena k léčbě jiných osob – řiďte se pokyny svého diabetologa.</p>
 <h1>Kolik sacharidů?</h1>
