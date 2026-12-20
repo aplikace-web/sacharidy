@@ -114,7 +114,7 @@ main{max-width:720px;margin:auto;padding:8px 12px 40px}
 .lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .lk a{display:inline-flex;align-items:center;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:light-dark(#1f6fb2,#7cb8f0);font-size:14px;font-weight:600;text-decoration:none}
 .big{font-size:15px}.big b{font-size:30px;color:var(--acc);font-weight:800}
-.sn{margin-top:10px;font-size:14px;line-height:1.4;opacity:.85}.xw{margin-top:10px;padding:10px 12px;border-radius:10px;background:light-dark(#fff3e6,#3a2a15);border-left:4px solid var(--acc);font-size:14px;line-height:1.45}
+.bs{font-size:12px;font-weight:400;opacity:.6;white-space:nowrap}.sn{margin-top:10px;font-size:14px;line-height:1.4;opacity:.85}.xw{margin-top:10px;padding:10px 12px;border-radius:10px;background:light-dark(#fff3e6,#3a2a15);border-left:4px solid var(--acc);font-size:14px;line-height:1.45}
 .xw .xr{color:var(--acc);font-size:16px}
 .xw a{color:var(--blue);font-weight:600;word-break:break-word}
 :root[data-theme=dark] .xw a,.xw a{color:light-dark(#1f6fb2,#7cb8f0)}
@@ -189,7 +189,7 @@ function render(){
  if(q.length) r.sort((a,b)=>(norm(b.n).startsWith(q[0])-norm(a.n).startsWith(q[0]))||a.n.localeCompare(b.n,'cs'));
  else r.sort((a,b)=>a.n.localeCompare(b.n,'cs'));
  $('cnt').textContent=r.length+' potravin';
- $('list').innerHTML=r.length?r.slice(0,250).map(o=>`<div class="it" id="it${o.i}"><button type="button" class="row" data-i="${o.i}"><span class="nm">${esc(o.n)}${o.x?' <span class="bd">⚠ ověřit</span>':''}${o.e?' <span class="bd">⚠ odhad</span>':''}<small>${esc(o.c)}</small></span><span class="v">${o.g===0?'<b>0 g</b>bez sacharidů':o.w?`<b>${f(o.per)} g</b>na 100 ${o.u}`:`<b>${f(o.g)} g</b>1 porce`}</span></button>${o.i===open?calcHTML(o):''}</div>`).join(''):'<div class="none">Nic nenalezeno. Zkuste jiné slovo nebo kategorii „Vše“.</div>';
+ $('list').innerHTML=r.length?r.slice(0,250).map(o=>`<div class="it" id="it${o.i}"><button type="button" class="row" data-i="${o.i}"><span class="nm">${esc(o.n)}${o.x?' <span class="bd">⚠ ověřit</span>':''}${o.e?' <span class="bd">⚠ odhad</span>':''}${o.sn&&/^(Takto lze|Sencor: sedí)/.test(o.sn)?' <span class="bs">⚖️ Sencor</span>':''}<small>${esc(o.c)}</small></span><span class="v">${o.g===0?'<b>0 g</b>bez sacharidů':o.w?`<b>${f(o.per)} g</b>na 100 ${o.u}`:`<b>${f(o.g)} g</b>1 porce`}</span></button>${o.i===open?calcHTML(o):''}</div>`).join(''):'<div class="none">Nic nenalezeno. Zkuste jiné slovo nebo kategorii „Vše“.</div>';
  upd();
 }
 function sh(){document.documentElement.style.setProperty('--sh',$('sbar').offsetHeight+'px')}
