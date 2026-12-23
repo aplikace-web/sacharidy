@@ -136,7 +136,6 @@ footer{max-width:720px;margin:auto;padding:0 16px 30px;color:var(--mut);font-siz
 #plist .gl{margin:14px 0 6px;font-size:15px;line-height:1.4}
 #plist .gl h3{margin:0 0 8px;font-size:17px}
 #plist .gl p{margin:0 0 8px}
-#plist .gr.nv{border:2px dashed #f0b429}
 #plist .pu{margin:0 0 8px;padding:10px;border-radius:10px;background:rgba(127,127,127,.2);font-size:14px}
 #plist .pu b{display:block;font-size:26px;line-height:1.2;color:var(--acc)}
 #plist .gr{margin:0 0 8px;padding:8px 10px;border-radius:8px;border-left:6px solid var(--c);background:rgba(127,127,127,.2)}
@@ -213,17 +212,18 @@ function glHTML(tot){
  const ex=`${Math.round(tot)}\u00a0g`,tl=plate.reduce((s,p)=>s+tolG(p),0),lo=Math.max(0,Math.round(tot-tl)),hi=Math.round(tot+tl);
  const row=(c,h,k,alt)=>`<div class="gr" style="--c:${c}"><b>${h}</b><ol>${k.map(x=>`<li>${x}</li>`).join('')}</ol>${alt?`<div class="al">${alt}</div>`:''}</div>`;
  return `<div class="gl"><h3>Kolik zadat do pumpy</h3><div class="pu"><b>${ex}</b>kdy bolus zadat, najdete níže podle cukru</div>`
- +`<p>Pod 4, při 4–10 se šipkou dolů nebo při ⇊: <b>bolus zatím nezadávat</b>.</p>`
+ +`<p>Pod 4, při ↓↓, při ↓ pod 7 nebo ↘ pod 5,5: <b>bolus zatím nezadávat</b>.</p>`
  +`<p class="nt">Údaj na obalu se smí lišit. Na talíři může být v krajním případě <b>${lo} až ${hi} g</b>, tedy méně i víc. Proto odchylku neodečítejte. U odhadů a jídel bez obalu může být rozdíl větší.</p>`
  +`<h3>Jaký má teď cukr?</h3>`
  +row('#e0454b','Pod 4',['<b>Bolus na jídlo ještě NEZADÁVAT.</b>','3–4 tablety hroznového cukru (6,6–8,8 g), <b>na ně žádný bolus</b>.','Za 15 minut změřit. Pořád pod 4: zopakovat.',`Až je 4 a víc a ustálí se: <b>zadat bolus na ${ex} a začít jíst</b>.`])
+ +row('#e0454b','❗ Dvě šipky dolů ↓↓, cukr pod 9',['<b>Bolus na jídlo zatím NEZADÁVAT.</b>','3–4 tablety hroznového cukru, <b>na ně žádný bolus</b>.',`Za 15 minut změřit z prstu. Až je 4 a víc a šipka je rovně: <b>zadat bolus na ${ex} a začít jíst</b>.`],'<b>Jednat hned</b>, za chvíli může být nízký. Klesá dál: volat diabetologii.<br><b>Cukr 9 a víc:</b> tablety nedávat, změřit z prstu, s bolusem počkat, až se šipka srovná (opatrnost, neověřeno).')
+ +`<div class="gr" style="--c:#f08a24"><b>Jedna šipka dolů</b><b>↓ a cukr pod 7</b> nebo <b>↘ a cukr pod 5,5:</b> stejné kroky 1, 2, 3 jako u dvou šipek.<div class="al"><b>Vyšší cukr:</b> bolus na ${ex} těsně před jídlem a hned jíst.</div></div>`
  +row('#f0b429','4–5, rovně nebo stoupá',[`<b>Bolus na ${ex}</b> těsně před jídlem.`,'<b>Hned jíst.</b>'])
  +row('#35a866','Nad 5 do 10, rovně nebo stoupá',[`<b>Bolus na ${ex}</b> 10–15 minut před jídlem, nejpozději těsně před ním.`,'<b>Jíst.</b>'])
  +row('#4a90d9','Nad 10',['Zadat do pumpy i aktuální cukr.',`<b>Bolus na ${ex} před jídlem.</b> Nic ručně nepřidávat.`,'<b>Jíst.</b>'])
  +`<div class="gr" style="--c:#8a94a0"><b>Není jisté, že dojí</b>Před jídlem bolus jen na část, zbytek během jídla, podle toho, co opravdu jí.</div>`
  +row('#e0454b','Nad 14 déle než 2 hodiny',['Změřit z prstu a změřit ketony. Zkontrolovat pumpu, hadičku a set.','<b>Ketony 0,6 a víc:</b> vyměnit set i zásobník a hned volat diabetologii. Inzulin navíc patří perem, ne pumpou. Dávku řekne lékař.','<b>Ketony nad 1,5 a neklesají:</b> do nemocnice.'],'Když je nemocný nebo zvrací: změřit ketony i při normálním cukru.')
- +`<div class="gr nv"><b>⚠ Neověřeno: 4–10 a šipka dolů, nebo ⇊ při 4 a víc</b>Přesný postup jsme nenašli. Než odpoví lékař, opatrně:<ol><li>Změřit z prstu.</li><li><b>Bolus zatím nezadávat</b> a cukr hlídat.</li></ol><div class="al">Klesne pod 4: řádek „Pod 4“.<br>Přestane klesat: řádek podle čísla.<br>Klesá dál nebo si nejste jistí: volat diabetologii.</div></div>`
- +`<p>Pumpa se ptá „Glykémie je pod cílem, snížit bolus?“: <b>ANO</b>.</p><p class="nt">⚠ Lékař tento postup zatím neviděl. Pokud řekne něco jiného, platí jeho pokyn.</p></div>`;
+ +`<p>Pumpa se ptá „Glykémie je pod cílem, snížit bolus?“: <b>ANO</b>.</p><p class="nt">Postup při šipkách dolů vychází z návodu jedné dětské nemocnice (Omaha, USA) k Dexcomu G6. Není to doporučení odborné společnosti a není psaný pro automatické pumpy. Hranice 9, 7 a 5,5 jsme dopočítali z jeho tabulky, počet tablet je podle ISPAD.</p><p class="nt">⚠ Lékař tento postup zatím neviděl. Pokud řekne něco jiného, platí jeho pokyn.</p></div>`;
 }
 function renderPlate(){
  const tot=plate.reduce((s,p)=>s+p.g,0);
