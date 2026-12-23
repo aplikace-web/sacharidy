@@ -142,7 +142,7 @@ footer{max-width:720px;margin:auto;padding:0 16px 30px;color:var(--mut);font-siz
 #plist .gr{margin:0 0 8px;padding:8px 10px;border-radius:8px;border-left:6px solid var(--c);background:rgba(127,127,127,.2)}
 #plist .gr>b:first-child{display:block;font-size:16px}
 #plist .gr b,#plist .gl p b{white-space:normal}
-#plist .gr ol{margin:4px 0 0;padding-left:22px}#plist .gr .al{margin-top:6px;padding-top:6px;border-top:1px solid rgba(127,127,127,.45);font-size:14px}#plist .gr li{margin:3px 0}#plist .gr li::marker{font-weight:800}
+#plist .gr ol,#plist .gr ul{margin:4px 0 0;padding-left:22px}#plist .gr .al{margin-top:6px;padding-top:6px;border-top:1px solid rgba(127,127,127,.45);font-size:14px}#plist .gr li{margin:3px 0}#plist .gr li::marker{font-weight:800}
 #plist .gl .nt{font-size:13px;opacity:.85}
 #plist .clr{margin:10px 0 4px;height:44px;width:100%;border-radius:10px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;font-weight:600;cursor:pointer}
 </style>
@@ -219,13 +219,14 @@ function glHTML(tot){
  +`<p class="nt">Údaj na obalu se smí lišit. Na talíři může být v krajním případě <b>${lo} až ${hi} g</b>, tedy méně i víc. Proto odchylku neodečítejte. U odhadů a jídel bez obalu může být rozdíl větší.</p>`
  +`<h3>Jaký má teď cukr?</h3>`
  +row('#e0454b','Pod 3,9',['4 tablety hroznového cukru, <b>bez bolusu na ně</b>.','Za 15 minut změřit. Pod 3,9: opakovat.','Nad 4 a neklesá: <b>bolus a hned jíst</b>. Gramy podle nového čísla.'])
- +row('#e0454b','⇊ Dvě šipky dolů (3,9 a víc)',['2 tablety hroznového cukru.','Změřit z prstu.','S bolusem počkat.'])
+ +row('#e0454b','⇊ Dvě šipky dolů (3,9 a víc)',['2 tablety hroznového cukru.','Změřit z prstu.','S bolusem počkat, až se pokles zastaví.'])
  +row('#f08a24','3,9–5 a klesá',['1–2 tablety hroznového cukru.','Počkat, až se pokles zastaví.',`<b>Bolus na ${dn} a hned jíst.</b>`])
  +row('#f0b429','3,9–5, rovně nebo stoupá',[`<b>Bolus na ${dn}.</b>`,'<b>Hned jíst.</b>'],'Není jisté, že bude jíst? Nejdřív pár soust, bolus hned potom.')
- +row('#35a866','Nad 5 do 10',[`<b>Bolus na ${ex} před jídlem</b>, jen na to, co opravdu sní. Jak dlouho předem, určí lékař.`,'<b>Jíst.</b>'],`Klesá, půjde ven, je před spaním nebo není jisté, že dojí? Místo ${ex} zadat <b>${dn}</b>.`)
+ +row('#35a866','Nad 5 do 10',[`<b>Bolus na ${ex} před jídlem</b>, jen na to, co opravdu sní. Ideálně 10–15 minut, nejpozději těsně před ním. Kolik minut přesně u nás, určí lékař.`,'<b>Jíst.</b>'],`Není jisté, že bude jíst? Nejdřív pár soust, bolus hned potom.<br>Klesá, půjde ven, je před spaním nebo není jisté, že dojí? Místo ${ex} zadat <b>${dn}</b>.`)
  +row('#4a90d9','Nad 10',['Zadat do pumpy i aktuální cukr.',`<b>Bolus na ${ex} před jídlem</b>, neubírat. Nic ručně nepřidávat.`,'<b>Jíst.</b>'])
- +row('#e0454b','Nad 14 déle než 2 hodiny',['Změřit z prstu.','Změřit ketony.','Zkontrolovat set.'])
- +`<p>Pumpa se ptá „Glykémie je pod cílem, snížit bolus?“: <b>ANO</b>.</p><p>Neubírat 5–10 g „pro jistotu“.</p><p><b>Nejde probudit, má křeče nebo nemůže polykat:</b> nic do pusy, volat 155.</p><p class="nt">⚠ Postup si nechte potvrdit od lékaře. Pokud řekne něco jiného, platí jeho pokyn.</p></div>`;
+ +row('#e0454b','Nad 14 déle než 2 hodiny',['Změřit z prstu a změřit ketony. Zkontrolovat pumpu, hadičku a set.','<b>Ketony 0,6 a víc:</b> vyměnit set i zásobník a hned volat diabetologii. Inzulin navíc patří perem, ne pumpou. Dávku řekne lékař.','<b>Ketony nad 1,5 a neklesají:</b> do nemocnice.'],'Když je nemocný nebo zvrací: změřit ketony i při normálním cukru.')
+ +`<div class="gr" style="--c:#e0454b"><b>Volat 155</b><ul><li><b>Nejde probudit, má křeče nebo nemůže polykat:</b> nic do pusy, otočit na bok, glukagon (pokud ho máme), 155.</li><li><b>Ketony 3 a víc</b>, opakované zvracení, silná bolest břicha, rychlé hluboké dýchání, zmatenost nebo velká spavost: 155.</li></ul></div>`
+ +`<p>Pumpa se ptá „Glykémie je pod cílem, snížit bolus?“: <b>ANO</b>.</p><p>Neubírat 5–10 g „pro jistotu“.</p><p class="nt">⚠ Postup si nechte potvrdit od lékaře. Naše domácí pravidla, která v doporučeních nejsou: tablety při šipkách a při 3,9–5, bolus po zvednutí nad 4, pár soust před bolusem a ubírání 1–2 g. Pokud řekne něco jiného, platí jeho pokyn.</p></div>`;
 }
 function renderPlate(){
  const tot=plate.reduce((s,p)=>s+p.g,0);
