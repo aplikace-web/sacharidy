@@ -128,11 +128,19 @@ footer{max-width:720px;margin:auto;padding:0 16px 30px;color:var(--mut);font-siz
 #plate .sum b{font-size:22px;color:var(--acc)}
 #plate .bar button{height:44px;border-radius:10px;border:0;padding:0 14px;font-weight:600;background:var(--acc);color:#fff;cursor:pointer}
 .nf #plate .bar{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
-#plist{max-width:720px;margin:auto;padding:0 16px 8px;max-height:50vh;overflow:auto}
+#plist{max-width:720px;margin:auto;padding:0 16px 8px;max-height:72vh;max-height:72dvh;overflow:auto;overscroll-behavior:contain}
 #plist .pi{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(127,127,127,.35)}
 #plist .pi span{flex:1}
 #plist .pi b{white-space:nowrap}
 #plist .pi button{width:44px;height:44px;border:0;border-radius:10px;background:rgba(127,127,127,.25);color:inherit;font-size:18px;cursor:pointer}
+#plist .gl{margin:14px 0 6px;font-size:15px;line-height:1.4}
+#plist .gl h3{margin:0 0 8px;font-size:17px}
+#plist .gl p{margin:0 0 8px}
+#plist .gr{margin:0 0 8px;padding:8px 10px;border-radius:8px;border-left:6px solid var(--c);background:rgba(127,127,127,.2)}
+#plist .gr>b:first-child{display:block;font-size:16px}
+#plist .gr b,#plist .gl p b{white-space:normal}
+#plist .gr .cr{display:block;margin-top:4px;font-weight:700}
+#plist .gl .nt{font-size:13px;opacity:.85}
 #plist .clr{margin:10px 0 4px;height:44px;width:100%;border-radius:10px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;font-weight:600;cursor:pointer}
 </style>
 <main><div class="cnt" id="cnt"></div><div id="list"></div></main>
@@ -195,12 +203,27 @@ function render(){
 function sh(){document.documentElement.style.setProperty('--sh',$('sbar').offsetHeight+'px')}
 function toItem(i){const el=$('it'+i);if(!el)return;sh();const y=el.getBoundingClientRect().top+scrollY-$('sbar').offsetHeight-4;scrollTo({top:y,behavior:'smooth'})}
 let pOpen=false;
+// Rady podle glykémie u talíře. „Dolů o 1–2 g“ = celé gramy, o 1 až 2 g méně než součet.
+function glHTML(tot){
+ const ex=`${Math.round(tot)} g`,dn=tot>=10?`, tedy ${Math.floor(Math.round(tot*10)/10-1)} g místo ${f(tot)} g`:'';
+ const row=(c,h,t,cr)=>`<div class="gr" style="--c:${c}"><b>${h}</b>${t}${cr?`<span class="cr">Sacharidy: ${cr}</span>`:''}</div>`;
+ return `<div class="gl"><h3>Jaký má teď cukr?</h3>`
+ +row('#e0454b','Pod 3,9','Nejdřív 4 tablety hroznového cukru, bez bolusu na ně. Za 15 minut změřit. Bolus na jídlo až po srovnání.','podle nového čísla')
+ +row('#e0454b','⇊ Dvě šipky dolů (3,9 a víc)','2 tablety hroznového cukru, změřit z prstu, s bolusem počkat.')
+ +row('#f08a24','3,9–5 a klesá','1–2 tablety hroznového cukru a začít jíst. Bolus, až se pokles zastaví.',`dolů o 1–2 g${dn}`)
+ +row('#f0b429','3,9–5, rovně nebo stoupá','Začít jíst, bolus během jídla.',`dolů o 1–2 g${dn}`)
+ +row('#35a866','Nad 5 do 10','Bolus, až začne jíst, na to, co opravdu sní.',`přesně, ${ex}`)
+ +`<p>Když klesá, půjde ven, je před spaním nebo není jisté, že dojí: dolů o 1–2 g${dn}.</p>`
+ +row('#4a90d9','Nad 10','Zadat do pumpy i aktuální cukr. Nic ručně nepřidávat.',`přesně, ${ex}, nezaokrouhlovat dolů`)
+ +row('#e0454b','Nad 14 déle než 2 hodiny','Změřit z prstu, změřit ketony, zkontrolovat set.')
+ +`<p>Pumpa se ptá „Glykémie je pod cílem, snížit bolus?“: <b>ANO</b>.</p><p>Neubírat 5–10 g „pro jistotu“.</p><p><b>Nejde probudit, má křeče nebo nemůže polykat:</b> nic do pusy, volat 155.</p><p class="nt">⚠ Postup si nechte potvrdit od lékaře. Pokud řekne něco jiného, platí jeho pokyn.</p></div>`;
+}
 function renderPlate(){
  const tot=plate.reduce((s,p)=>s+p.g,0);
  $('psum').innerHTML=plate.length?`Talíř: <b>${f(tot)} g</b> sach. · ${f(tot/10)} VJ · ${plate.length} pol.`:'Talíř je prázdný';
  $('ptog').textContent=pOpen?'Zavřít':'Talíř';
  $('plist').hidden=!pOpen;
- $('plist').innerHTML=plate.length?plate.map((p,k)=>`<div class="pi"><span>${esc(p.n)}${p.w?` · ${f(p.w)} ${esc(p.u)}`:' · 1 porce'}</span><b>${f(p.g)} g</b><button type="button" data-del="${k}" aria-label="Smazat">✕</button></div>`).join('')+'<button type="button" class="clr" data-clr="1">Vymazat vše</button>':'<div class="pi"><span>Zatím nic. U potraviny ťukněte na „+ Přidat na talíř“.</span></div>';
+ $('plist').innerHTML=plate.length?plate.map((p,k)=>`<div class="pi"><span>${esc(p.n)}${p.w?` · ${f(p.w)} ${esc(p.u)}`:' · 1 porce'}</span><b>${f(p.g)} g</b><button type="button" data-del="${k}" aria-label="Smazat">✕</button></div>`).join('')+'<button type="button" class="clr" data-clr="1">Vymazat vše</button>'+glHTML(tot):'<div class="pi"><span>Zatím nic. U potraviny ťukněte na „+ Přidat na talíř“.</span></div>';
  document.body.style.paddingBottom=($('plate').offsetHeight+20)+'px';
 }
 $('q').addEventListener('input',()=>{$('qx').hidden=!$('q').value;open=-1;render()});
