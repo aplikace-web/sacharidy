@@ -166,7 +166,7 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const f=x=>(Math.round(x*10)/10).toString().replace('.',',');
 const num=v=>parseFloat(String(v).replace(',','.'))||0;
-D.forEach((o,i)=>{o.i=i;o.k=norm(o.n+' '+o.c+' '+(o.kw||''));o.g=o.vj*10;o.per=o.w?o.g/o.w*100:null});
+const stem=w=>{if(w.length<4)return w;for(const e of ['ami','ech','ach','ich','ych','ymi','imi','emi','em','ou','um','a','e','i','o','u','y'])if(w.endsWith(e)&&w.length-e.length>=3)return w.slice(0,-e.length);return w.length>4?w.replace(/e([kcv])$/,'$1'):w}; const hit=(o,t)=>{if(o.k.includes(t))return true;const s=stem(t);return s.length>=4&&o.st.some(x=>x.startsWith(s))}; D.forEach((o,i)=>{o.i=i;o.k=norm(o.n+' '+o.c+' '+(o.kw||''));o.st=o.k.split(/[^a-z0-9]+/).filter(Boolean).map(stem);o.g=o.vj*10;o.per=o.w?o.g/o.w*100:null});
 const FF=["McDonald's",'KFC','Burger King','Crocodille'];
 const cats=['Vše','Přílohy (oběd)',...new Set(D.map(o=>o.c).filter(c=>c!=='Přílohy (oběd)'&&!FF.includes(c))),'Fast food'];
 let cat='Vše',sub='',open=-1,wt={},plate=[];
@@ -196,7 +196,7 @@ function calcHTML(o){
 function upd(){const o=D[open],e=$('w');if(!o||!e)return;$('r').textContent=f(carbs(o))+' g sach.';if(o.x&&$('rx')){const v=num(e.value);$('rx').textContent=f(v*o.x.g/100)+' g sacharidů';$('rxw').textContent=f(v)+' '+o.u;$('ra').textContent=f(carbs(o))+' g'}wt[o.n]=num(e.value);save()}
 function render(){
  const q=norm($('q').value.trim()).split(/\s+/).filter(Boolean);
- let r=D.filter(o=>(cat==='Vše'||(cat==='Fast food'?(o.ff||(sub?o.c===sub:FF.includes(o.c))):cat==='Přílohy (oběd)'?(o.c===cat||o.ob):o.c===cat))&&q.every(t=>o.k.includes(t)));
+ let r=D.filter(o=>(cat==='Vše'||(cat==='Fast food'?(o.ff||(sub?o.c===sub:FF.includes(o.c))):cat==='Přílohy (oběd)'?(o.c===cat||o.ob):o.c===cat))&&q.every(t=>hit(o,t)));
  if(q.length) r.sort((a,b)=>(norm(b.n).startsWith(q[0])-norm(a.n).startsWith(q[0]))||a.n.localeCompare(b.n,'cs'));
  else r.sort((a,b)=>a.n.localeCompare(b.n,'cs'));
  $('cnt').textContent=r.length+' potravin';
