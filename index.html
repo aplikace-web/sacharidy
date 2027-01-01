@@ -228,12 +228,13 @@ footer{max-width:720px;margin:auto;padding:0 16px 30px;color:var(--mut);font-siz
 </section>
 <section class="bl o"><h4>NEJDŘÍV POČKAT</h4>
 <div class="k" data-r="o1"><b>Senzor vypadl <small>chybí číslo nebo šipka</small></b><dl><dt>Hned</dt><dd><strong>Necvičit. Změřit z prstu.</strong></dd><dt>Potom</dt><dd>Pod 4 nebo nad 13,9: platí řádek nahoře.<br>Cvičit, až senzor ukazuje číslo i šipku.</dd></dl></div>
-<div class="k" data-r="o2"><b>4 – 10 &nbsp;<i class="sp">↘</i><i class="sp">↓</i><i class="sp dv">↓↓</i></b><dl><dt>Hned</dt><dd><strong>4 tablety, 15 minut sedět.</strong></dd><dt>Potom</dt><dd>Potom 4 a víc a šipka rovně nebo nahoru: může cvičit.<br><strong>Jinak dnes necvičit.</strong></dd></dl></div>
-<div class="k" data-r="o3"><b>10,1 – 13,9 &nbsp;<i class="sp">↘</i><i class="sp">↓</i><i class="sp dv">↓↓</i></b><dl><dt>Hned</dt><dd><strong>Bez tablet, 10 minut počkat.</strong></dd><dt>Potom</dt><dd>Potom se řídit novým číslem a šipkou.</dd></dl></div>
+<div class="k" data-r="o2"><b>4 – 10 &nbsp;<i class="sp">↘</i><i class="sp">↓</i><i class="sp dv">↓↓</i></b><dl><dt>Hned</dt><dd><strong>Teď necvičit.<br>4 tablety, 15 minut sedět.</strong></dd><dt>Potom</dt><dd>Potom 4 a víc a šipka <i class="sp">→</i><i class="sp">↗</i><span class="nw"><i class="sp">↑</i>:</span> může cvičit.<br>Dvě šipky nahoru <span class="nw"><i class="sp dv">↑↑</i>:</span> ještě 15 minut počkat.<br><strong>Jinak dnes necvičit.</strong></dd></dl></div>
+<div class="k" data-r="o3"><b>10,1 – 13,9 &nbsp;<i class="sp">↘</i><i class="sp">↓</i><i class="sp dv">↓↓</i></b><dl><dt>Hned</dt><dd><strong>Teď necvičit.<br>Bez tablet, 10 minut počkat.</strong></dd><dt>Potom</dt><dd>Potom se řídit novým číslem a šipkou.</dd></dl></div>
+<div class="k" data-r="o4"><b>4 – 13,9 &nbsp;<i class="sp dv">↑↑</i></b><dl><dt>Hned</dt><dd><strong>Zatím necvičit.<br>Bez tablet, 15 minut počkat.</strong></dd><dt>Potom</dt><dd>Potom se řídit novým číslem a šipkou.</dd></dl></div>
 </section>
 <section class="bl g"><h4>MŮŽE CVIČIT</h4>
-<div class="k" data-r="g1"><b>4 – 6 &nbsp;<i class="sp">→</i><i class="sp">↗</i><i class="sp">↑</i><i class="sp dv">↑↑</i></b><dl><dt>Hned</dt><dd><strong>4 tablety nebo 100 ml džusu, potom cvičit.</strong></dd><dt>Potom</dt><dd>Asi v polovině vyučovací hodiny se podívat na cukr.<br>Šipka dolů nebo pod 4: přestat a řídit se novým číslem.</dd></dl></div>
-<div class="k" data-r="g2"><b>6,1 – 13,9 &nbsp;<i class="sp">→</i><i class="sp">↗</i><i class="sp">↑</i><i class="sp dv">↑↑</i></b><dl><dt>Hned</dt><dd><strong>Cvičit hned.</strong></dd><dt>Potom</dt><dd>Asi v polovině vyučovací hodiny se podívat na cukr.<br>Šipka dolů nebo pod 6,1: přestat a řídit se novým číslem.</dd></dl></div>
+<div class="k" data-r="g1"><b>4 – 6 &nbsp;<i class="sp">→</i><i class="sp">↗</i><i class="sp">↑</i></b><dl><dt>Hned</dt><dd><strong>4 tablety nebo 100 ml džusu, potom cvičit.</strong></dd><dt>Potom</dt><dd>Asi v polovině vyučovací hodiny se podívat na cukr.<br>Šipka dolů nebo pod 4: přestat a řídit se novým číslem.</dd></dl></div>
+<div class="k" data-r="g2"><b>6,1 – 13,9 &nbsp;<i class="sp">→</i><i class="sp">↗</i><i class="sp">↑</i></b><dl><dt>Hned</dt><dd><strong>Cvičit hned.</strong></dd><dt>Potom</dt><dd>Asi v polovině vyučovací hodiny se podívat na cukr.<br>Šipka dolů nebo pod 6,1: přestat a řídit se novým číslem.</dd></dl></div>
 </section>
 </div></dialog>
 <dialog id="rz" aria-labelledby="rzt"><div class="rh"><h2 id="rzt">Orientační rozpis na den</h2><button type="button" id="rzc" aria-label="Zavřít">✕</button></div><div class="rb">
@@ -358,18 +359,19 @@ $('rzo').addEventListener('click',()=>{rzR();$('rz').showModal()});
 $('rzc').addEventListener('click',()=>$('rz').close());
 const zd=(()=>{
 const T={r:'DNES NECVIČIT',o:'NEJDŘÍV POČKAT',g:'MŮŽE CVIČIT'},DN=['↘','↓','↓↓'];
-const S={o2:'Uplynulo 15 minut',o3:'Uplynulo 10 minut',r2:'Uplynulo 15 minut',r2b:'Uplynulo 15 minut',g1:'Polovina vyučovací hodiny',g2:'Polovina vyučovací hodiny'};
-const P={o2:'Po 15 minutách: co ukazuje senzor teď?',o3:'Po 10 minutách: co ukazuje senzor teď?',r2:'Po 15 minutách: změřit znovu z prstu.',r2b:'Po dalších 15 minutách: změřit znovu z prstu.',g1:'V polovině hodiny: co ukazuje senzor teď?',g2:'V polovině hodiny: co ukazuje senzor teď?'};
-let m='s',st='',at=0;
+const S={o2:'Uplynulo 15 minut',o3:'Uplynulo 10 minut',o4:'Uplynulo 15 minut',r2:'Uplynulo 15 minut',r2b:'Uplynulo 15 minut',g1:'Polovina vyučovací hodiny',g2:'Polovina vyučovací hodiny'};
+const P={o2:'Po 15 minutách: co ukazuje senzor teď?',o3:'Po 10 minutách: co ukazuje senzor teď?',o4:'Po 15 minutách: co ukazuje senzor teď?',r2:'Po 15 minutách: změřit znovu z prstu.',r2b:'Po dalších 15 minutách: změřit znovu z prstu.',g1:'V polovině hodiny: co ukazuje senzor teď?',g2:'V polovině hodiny: co ukazuje senzor teď?'};
+let m='s',st='',at=0,tab=false; // tab: po šipce dolů už dostal 4 tablety
 const num=v=>{v=v.trim().replace(',','.');if(!/^\d{1,2}(\.\d)?$/.test(v))return null;v=Math.round(v*10);return v>=10&&v<=333?v:null};
 // čísla jsou v desetinách: 40 = 4,0; 139 = 13,9
-const row=(n,a)=>n<40?'r2':n>139?'r3':!a?'p':DN.includes(a)?(n<=100?'o2':'o3'):(n<=60?'g1':'g2');
+const row=(n,a)=>n<40?'r2':n>139?'r3':!a?'p':DN.includes(a)?(n<=100?'o2':'o3'):a==='↑↑'?'o4':(n<=60?'g1':'g2');
 const res=(n,a)=>{const r=row(n,a),up=a&&!DN.includes(a);
  if(st==='r2'||st==='r2b')return n>139?'r3':n>=40?'stop':st==='r2'?'r2b':'call';
- if(st==='o2'&&r==='o2')return'stop2';
- if(st==='o2'&&up&&n>=40&&n<=139)return n<=60?'ok1':'ok2';
- if(st==='g1'&&r==='g1')return'dal1';
- if((st==='g1'||st==='g2')&&r==='g2')return'dal2';
+ if(tab&&r==='o2')return'stop2';
+ if(tab&&r==='g1')return'ok1';
+ if(tab&&r==='g2')return'ok2';
+ // dvě šipky nahoru brání jen začátku cvičení, v polovině hodiny ne
+ if(up&&n>=40&&n<=139&&(st==='g1'||st==='g2')){if(n>60)return'dal2';if(st==='g1')return'dal1'}
  return r};
 const X={p:['o','Necvičit.','Cvičit, až senzor ukazuje číslo i šipku.'],stop:['r','Dnes už necvičit.',''],stop2:['r','Dnes už necvičit.',''],r2b:['r','Další 4 tablety.','Za 15 minut změřit z prstu.<br><strong>Pod 4 i potom: zavolat rodičům.</strong>'],call:['r','Zavolat rodičům.',''],ok1:['g','Může cvičit.','g1'],ok2:['g','Může cvičit.','g2'],dal1:['g','Cvičit dál.','Šipka dolů nebo pod 4: přestat a řídit se novým číslem.'],dal2:['g','Cvičit dál.','Šipka dolů nebo pod 6,1: přestat a řídit se novým číslem.']};
 const show=(r,n,a)=>{const t=$('tv').querySelector(`.k[data-r=${r}]`),x=X[r],c=x?x[0]:r[0];let b;
@@ -384,11 +386,11 @@ const mode=k=>{m=k;clr();$('zn').value='';for(const b of $('zd').querySelectorAl
  $('zf').hidden=k==='z';$('za').hidden=k!=='s';$('zo').hidden=k!=='p';$('zl').textContent=k==='s'?'Číslo na senzoru':'Změřit z prstu a napsat číslo';
  $('zx').hidden=!st;if(k==='z')show('r1')};
 const get=()=>{const n=num($('zn').value);$('ze').hidden=!!n;if(!n){$('ze').textContent=$('zn').value.trim()?'Zkontroluj číslo. Píše se třeba 6,5.':'Nejdřív napiš číslo.';$('zv').innerHTML='';$('zn').focus()}return n};
-const reset=()=>{st='';mode('s')};
+const reset=()=>{st='';tab=false;mode('s')};
 $('zd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.m)mode(b.dataset.m);
  else if(b.dataset.a){const n=get();if(!n)return;for(const q of $('za').querySelectorAll('button'))q.setAttribute('aria-pressed',q===b);$('zn').blur();show(res(n,b.dataset.a),n,b.dataset.a)}
- else if(b.dataset.n){st=b.dataset.n;at=Date.now();mode(st[0]==='r'?'p':'s');$('zd').scrollIntoView({block:'nearest'})}
+ else if(b.dataset.n){st=b.dataset.n;at=Date.now();tab=st==='o2'||(tab&&(st==='o3'||st==='o4'));mode(st[0]==='r'?'p':'s');$('zd').scrollIntoView({block:'nearest'})}
  else if(b.id==='zx')reset()});
 $('zn').addEventListener('input',clr);
 $('zd').addEventListener('submit',e=>{e.preventDefault();if(m!=='p'){if(get())$('zn').blur();return}const n=get();if(n){$('zn').blur();show(res(n,''),n,'')}});
