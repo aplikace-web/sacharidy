@@ -51,7 +51,7 @@ h1{margin:0 0 4px;font-size:26px;line-height:1.1;font-weight:800}
 :is(#rz,#tv,#jj) .rh button{width:44px;height:44px;border:0;border-radius:22px;background:rgba(255,255,255,.2);color:#fff;font-size:20px;cursor:pointer}
 :is(#rz,#tv,#jj) .rb{padding:14px 16px 18px}
 #qd .stp{padding:0 0 4px}#qd .stp b{font-size:16px}#qd .stp>div{font-size:15px}#qd .k>p{margin:10px 0 0;font-size:16px;line-height:1.4}
-#qd .pb{margin:12px 0 0;padding:10px 12px;border:2px solid #7d6bd6;border-radius:10px;background:var(--bg);font-size:16px;line-height:1.35}#qd .pb strong{display:block;font-size:19px}#qd .an{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}#qd .why{font-size:14px;line-height:1.4;color:var(--mut)}#qd .an.a3{grid-template-columns:1fr}
+#qd .pb{margin:12px 0 0;padding:10px 12px;border:2px solid #7d6bd6;border-radius:10px;background:var(--bg);font-size:16px;line-height:1.35}#qd .pb strong{display:block;font-size:19px}#qd .an{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}#qd .qg{margin:0 0 10px;font-size:18px;font-weight:700}#qd .qg[hidden]{display:none}#qd .why{font-size:14px;line-height:1.4;color:var(--mut)}#qd .an.a3{grid-template-columns:1fr}
 #qd .bl.d{--h:#555b61;--t:rgba(125,135,145,.15)}#qd .bl.d h4{color:#fff}
 .rz2{display:flex;gap:10px}
 #jj .sec{margin:0 0 14px;border:2px solid var(--c);border-radius:12px;overflow:hidden}#jj .sec>h3{margin:0;padding:8px 12px;background:var(--c);color:#fff;font-size:18px}#jj .sec>h3 small{font-size:14px;font-weight:600;margin-left:6px}
@@ -182,14 +182,14 @@ footer{max-width:720px;margin:auto;padding:0 16px 30px;color:var(--mut);font-siz
 #plist .gr{margin:0 0 8px;padding:8px 10px;border-radius:8px;border-left:6px solid var(--c);background:rgba(127,127,127,.2)}
 #plist .gr>b:first-child{display:block;font-size:16px}
 #plist .gr b,#plist .gl p b{white-space:normal}
-#plist .gr i{font-style:normal;font-weight:800;white-space:nowrap}#plist .gr .dn{color:light-dark(#ff7b80,#c4262d)}#plist .gr .up{color:light-dark(#5fd08c,#14743c)}
-#plist .gr ol,#plist .gr ul{margin:4px 0 0;padding-left:22px}#plist .gr .al{margin-top:6px;padding-top:6px;border-top:1px solid rgba(127,127,127,.45);font-size:14px}#plist .gr li{margin:3px 0}#plist .gr li::marker{font-weight:800}
+#plist .gj{display:block;width:100%;margin:0 0 10px;padding:12px;min-height:56px;border:0;border-radius:10px;background:#1f6fb5;color:#fff;font-family:inherit;font-size:18px;font-weight:700;line-height:1.25;cursor:pointer}
 #plist .gl .nt{font-size:13px;opacity:.85}
 #plist .clr{margin:10px 0 4px;height:44px;width:100%;border-radius:10px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;font-weight:600;cursor:pointer}
 </style>
 <main><div class="cnt" id="cnt"></div><div id="list"></div></main>
 <dialog id="jj" aria-labelledby="jjt"><div class="rh"><h2 id="jjt">Jdu jíst. Co udělám?</h2><button type="button" id="jjc" aria-label="Zavřít">✕</button></div><div class="rb">
 <form id="qd" novalidate>
+<p class="qg" id="qg" hidden></p>
 <div class="zm" role="group" aria-label="Co platí"><button type="button" data-m="s" aria-pressed="true">Senzor ukazuje</button><button type="button" data-m="p" aria-pressed="false">Senzor nefunguje</button><button type="button" data-m="z" aria-pressed="false">Je mi divně</button></div>
 <p class="zs" id="qs" hidden></p>
 <div id="qf"><label for="qn" id="ql"></label><div class="zi"><input id="qn" type="text" inputmode="decimal" autocomplete="off" maxlength="5"><span>mmol/l</span><button type="submit" id="qo" class="zo">Ukázat</button></div>
@@ -205,7 +205,7 @@ footer{max-width:720px;margin:auto;padding:0 16px 30px;color:var(--mut);font-siz
 <div class="sec" style="--c:#e8842a"><h3>Šipka dolů, ale číslo není blízko&nbsp;4</h3><div class="st"><div class="dsp" style="--d:#ffa726"><div class="num">5–10</div><div class="lab">a jedna šipka dolů</div><div class="ars" role="img" aria-label="šikmo dolů, dolů"><span><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(45 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg></span><span><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(90 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg></span></div><div class="neb">nebo</div><div class="num"><i>&gt;</i>6,1</div><div class="lab">a dvě šipky dolů</div><div class="ars" role="img" aria-label="dvě dolů"><span><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(90 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(90 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg></span></div></div><div class="stp"><div><span class="i i-bolus"></span><b>Bolus na jídlo</b></div><span class="go" aria-hidden="true">→</span><div><span class="i i-jist"></span><b>HNED jíst</b>nečekat</div></div><p class="nt2">Pod 6,1 nabídne pumpa menší bolus: <b>přijmout</b>.</p></div>
 <div class="st"><div class="dsp" style="--d:#ffa726"><div class="num"><i>&gt;</i>10</div><div class="lab">a jedna šipka dolů</div><div class="ars" role="img" aria-label="šikmo dolů, dolů"><span><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(45 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg></span><span><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(90 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg></span></div></div><div class="stp"><div><span class="i i-bolus"></span><b>Bolus na jídlo</b></div><span class="go" aria-hidden="true">→</span><div><span class="i i-cas"></span><b>Počkat 15 minut</b></div><span class="go" aria-hidden="true">→</span><div><span class="i i-jist"></span><b>Jíst</b></div></div><p class="nt2">Když mezitím klesne pod 10 a šipka je dál dolů, <b>jíst hned</b>.</p></div></div>
 <div class="sec" style="--c:#3a9a4b"><h3>Šipka není dolů</h3><div class="st"><div class="dsp" style="--d:#5fe07c"><div class="num">4–6</div><div class="lab">a šipka rovně nebo nahoru</div><div class="ars" role="img" aria-label="rovně, šikmo nahoru, nahoru, dvě nahoru"><span><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(0 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg></span><span><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(-45 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg></span><span><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(-90 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg></span><span><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(-90 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(-90 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg></span></div></div><div class="stp"><div><span class="i i-bolus"></span><b>Bolus na jídlo</b></div><span class="go" aria-hidden="true">→</span><div><span class="i i-klin"></span><b>Počkat jen chvilku</b>5 – 10 minut</div><span class="go" aria-hidden="true">→</span><div><span class="i i-jist"></span><b>Jíst</b></div></div><p class="nt2">Čím blíž ke 4, tím kratší dobu.</p></div>
-<div class="st"><div class="dsp" style="--d:#5fe07c"><div class="num">6–10</div><div class="lab">a šipka rovně nebo nahoru</div><div class="ars" role="img" aria-label="rovně, šikmo nahoru, nahoru, dvě nahoru"><span><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(0 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg></span><span><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(-45 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg></span><span><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(-90 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg></span><span><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(-90 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(-90 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg></span></div></div><div class="stp"><div><span class="i i-bolus"></span><b>Bolus na jídlo</b></div><span class="go" aria-hidden="true">→</span><div><span class="i i-cas"></span><b>Počkat</b>10 až 15 minut</div><span class="go" aria-hidden="true">→</span><div><span class="i i-jist"></span><b>Jíst</b></div></div></div>
+<div class="st"><div class="dsp" style="--d:#5fe07c"><div class="num">6–10</div><div class="lab">a šipka rovně nebo nahoru</div><div class="ars" role="img" aria-label="rovně, šikmo nahoru, nahoru, dvě nahoru"><span><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(0 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg></span><span><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(-45 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg></span><span><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(-90 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg></span><span><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(-90 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(-90 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg></span></div></div><div class="stp"><div><span class="i i-bolus"></span><b>Bolus na jídlo</b></div><span class="go" aria-hidden="true">→</span><div><span class="i i-cas"></span><b>Počkat</b>10 až 15 minut</div><span class="go" aria-hidden="true">→</span><div><span class="i i-jist"></span><b>Jíst</b></div></div><p class="nt2">Když mezitím šipka začne mířit dolů, <b>jíst hned</b>.</p></div>
 <div class="st"><div class="dsp" style="--d:#5fe07c"><div class="num"><i>&gt;</i>10</div><div class="lab">a šipka rovně nebo nahoru</div><div class="ars" role="img" aria-label="rovně, šikmo nahoru, nahoru, dvě nahoru"><span><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(0 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg></span><span><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(-45 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg></span><span><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(-90 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg></span><span><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(-90 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg><svg viewBox="0 0 44 48" aria-hidden="true"><path transform="rotate(-90 22 24)" d="M1 24H38M22 7L39 24L22 41"/></svg></span></div></div><div class="stp"><div><span class="i i-bolus"></span><b>Bolus na jídlo</b></div><span class="go" aria-hidden="true">→</span><div><span class="i i-cas"></span><b>Počkat 15 minut</b></div><span class="go" aria-hidden="true">→</span><div><span class="i i-jist"></span><b>Jíst</b></div></div></div></div>
 <div class="sec" style="--c:#555b61"><h3>KDYKOLI <small>ať jím, nebo ne</small></h3><div class="st"><div class="dsp" style="--d:#ff6068"><div class="num tx">Je mi divně</div><div class="neb">nebo</div><div class="num tx">Senzor nejde</div></div><div class="wd nb"><span class="i i-rekni"></span><span><b>Řekni HNED dospělému</b>a změřit z prstu</span></div></div>
 <div class="st"><div class="dsp" style="--d:#ff6068"><div class="num"><i>&gt;</i>14</div><div class="lab">déle než 2 hodiny</div></div><div class="wd nb"><span class="i i-rekni"></span><span><b>Řekni dospělému</b>zkontrolovat pumpu</span></div><div class="stp"><div><span class="i i-bolus"></span><b>Bolus na jídlo</b></div><span class="go" aria-hidden="true">→</span><div><span class="i i-cas"></span><b>Počkat</b>15 až 20 minut</div><span class="go" aria-hidden="true">→</span><div><span class="i i-jist"></span><b>Jíst</b></div></div><p class="nt2">Při dvou šipkách dolů nečekat.</p></div></div>
@@ -217,6 +217,7 @@ footer{max-width:720px;margin:auto;padding:0 16px 30px;color:var(--mut);font-siz
 <p class="pg" style="margin-top:8px"><b>Do 60 minut po tabletách nebo džusu bez bolusu: přidání vždy NE, i nad 10.</b> Jinak platí stejná tabulka, i pro šipky dolů, jen po bolusu vždy <b>hned jíst</b>. Když 15 minut po tabletách zase vychází tablety, <b>nejdřív změřit z prstu</b>: pod 4 další 3–4 tablety, 4 a víc bez tablet i bez bolusu a za 10 minut se podívat znovu. Změřit nejde: stejně podle čísla na senzoru. Přesně 4,0 a šipka rovně nebo nahoru: ještě počkat 15 minut a podívat se znovu.</p>
 <h3 class="h">Co znamenají šipky dolů <small>(Dexcom, průvodce pro školy)</small></h3>
 <table><tr><th>Šipka</th><th>Pokles za 30 minut</th></tr><tr><td><b><i class="sp">↘</i></b></td><td>asi o 1,7–3,3 mmol/l</td></tr><tr><td><b><i class="sp">↓</i></b></td><td>asi o 3,3–5 mmol/l</td></tr><tr><td><b><i class="sp dv">↓↓</i></b></td><td>o víc než 5 mmol/l</td></tr></table>
+<p class="pg" style="margin-top:12px">Postup sestavila rodina, lékař ho celý zatím nepotvrdil. Pokud řekne něco jiného, platí jeho pokyn.</p>
 </div></dialog>
 <dialog id="tv" aria-labelledby="tvt"><div class="rh"><h2 id="tvt">Tělocvik: kontrola cukru</h2><button type="button" id="tvc" aria-label="Zavřít">✕</button></div><div class="rb">
 <form id="zd" novalidate>
@@ -314,24 +315,13 @@ function toItem(i){const el=$('it'+i);if(!el)return;sh();const y=el.getBoundingC
 let pOpen=false;
 // Povolená odchylka údaje na obalu v gramech (pokyn EK k tolerancím, 12/2012): sacharidy na 100 g <10: ±2 g, 10–40: ±20 %, >40: ±8 g. U porcí bez váhy ±20 %.
 const tolG=p=>{if(!p.w)return p.g*.2;const c=p.g/p.w*100;return (c<10?2:c<=40?c*.2:8)*p.w/100};
-// Rady podle glykémie u talíře.
+// Gramy z talíře. Co s nimi podle cukru a šipky, ukáže „Jdu jíst“ (pravidla jsou jen tam).
 function glHTML(tot){
  const ex=`${Math.round(tot)}\u00a0g`,tl=plate.reduce((s,p)=>s+tolG(p),0),lo=Math.max(0,Math.round(tot-tl)),hi=Math.round(tot+tl);
- const row=(c,h,k,alt)=>`<div class="gr" style="--c:${c}"><b>${h}</b><ol>${k.map(x=>`<li>${x}</li>`).join('')}</ol>${alt?`<div class="al">${alt}</div>`:''}</div>`;
- return `<div class="gl"><h3>Kolik zadat do pumpy</h3><div class="pu"><b>${ex}</b>kdy bolus zadat, najdete níže podle cukru</div>`
- +`<p>Pod 4, při 4 až 4,9 a šipce dolů <i class="sp">↘</i><i class="sp">↓</i><i class="sp dv">↓↓</i> a při 5 až 6,1 a dvou šipkách dolů <i class="sp dv">↓↓</i>: <b>bolus zatím nezadávat</b>.</p>`
+ return `<div class="gl"><h3>Kolik zadat do pumpy</h3><div class="pu"><b>${ex}</b>bolus zadat až podle cukru a šipky</div>`
+ +`<button type="button" class="gj" data-jj="1">Zadat cukr a šipku:<br>co teď udělat</button>`
  +`<p class="nt">Údaj na obalu se smí lišit. Na talíři může být v krajním případě <b>${lo} až ${hi} g</b>, tedy méně i víc. Proto odchylku neodečítejte. U odhadů a jídel bez obalu může být rozdíl větší.</p>`
- +`<h3>Jaký má teď cukr?</h3>`
- +row('#e0454b','Pod 4, nebo 4 až 4,9 a šipka dolů <i class="dn"><i class="sp">↘</i><i class="sp">↓</i><span class="nw"><i class="sp dv">↓↓</i>,</span></i> nebo 5 až 6,1 a dvě šipky dolů <i class="dn"><i class="sp dv">↓↓</i></i>',['<b>Bolus na jídlo ještě NEZADÁVAT.</b>','<b>3–4 tablety</b> hroznového cukru, <b>na ně žádný bolus</b>.','Počkat 15 minut a podívat se znovu. <b>Když bylo pod 4, změřit z prstu a toto číslo zadat u bolusu do pumpy jako glykémii.</b> Když zase vychází tablety, nejdřív změřit z prstu: pod 4 další 3–4 tablety a počkat 15 minut, 4 a víc bez tablet, bolus ještě ne a za 10 minut znovu.',`Až je víc než 4 a šipka je <i class="sp">→</i><i class="sp">↗</i><i class="sp">↑</i><span class="nw"><i class="sp dv">↑↑</i>:</span> <b>zadat bolus na ${ex} a začít jíst</b>.`])
- +row('#f08a24','5 až 10 a jedna šipka dolů <i class="dn"><i class="sp">↘</i><span class="nw"><i class="sp">↓</i>,</span></i> nebo nad 6,1 a dvě šipky dolů <i class="dn"><i class="sp dv">↓↓</i></i>',[`<b>Bolus na ${ex}</b>. Pod 6,1 nabídne pumpa menší bolus: <b>přijmout</b>.`,'<b>Hned jíst</b>, nečekat.'])
- +row('#f08a24','Nad 10 a jedna šipka dolů <i class="dn"><i class="sp">↘</i><i class="sp">↓</i></i>',[`<b>Bolus na ${ex}</b>.`,'<b>Počkat 15 minut.</b> Když mezitím klesne pod 10 a šipka je dál dolů, jíst hned.','<b>Jíst.</b>'])
- +row('#35a866','4 až 6, rovně nebo stoupá <i class="up"><i class="sp">→</i><i class="sp">↗</i><i class="sp">↑</i><i class="sp dv">↑↑</i></i>',[`<b>Bolus na ${ex}</b>.`,'<b>Počkat jen chvilku, 5–10 minut.</b> Čím blíž ke 4, tím kratší dobu.','<b>Jíst.</b>'])
- +row('#35a866','Nad 6 do 10, rovně nebo stoupá <i class="up"><i class="sp">→</i><i class="sp">↗</i><i class="sp">↑</i><i class="sp dv">↑↑</i></i>',[`<b>Bolus na ${ex}</b>.`,'<b>Počkat 10–15 minut.</b>','<b>Jíst.</b>'],'<b>Když během čekání začne klesat</b> <i class="sp">↘</i><i class="sp">↓</i><span class="nw"><i class="sp dv">↓↓</i>:</span> už nečekat a jíst hned.')
- +row('#35a866','Nad 10, rovně nebo stoupá <i class="up"><i class="sp">→</i><i class="sp">↗</i><i class="sp">↑</i><i class="sp dv">↑↑</i></i>',[`<b>Bolus na ${ex}</b>.`,'<b>Počkat 15 minut.</b>','<b>Jíst.</b>'])
- +`<div class="gr" style="--c:#7d6bd6"><b>Pumpa nabídne upravit bolus</b><ul><li><b>Pod 6,1</b> (chce ubrat): <b>ANO</b>.</li><li><b>6,1–10</b> (chce přidat): rovně nebo stoupá <i class="up"><i class="sp">→</i><i class="sp">↗</i><i class="sp">↑</i></i> <b>ANO</b>, klesá <i class="dn"><i class="sp">↘</i><i class="sp">↓</i><i class="sp dv">↓↓</i></i> <b>zatím NE</b>. Rozhodnutí rodiny, ověřit s doktorem.</li><li><b>Nad 10</b> (chce přidat): <b>ANO</b>, nic navíc ručně.</li><li><b>Do 60 minut po tabletách nebo džusu bez bolusu</b> (chce přidat): vždy <b>NE</b>, i nad 10. Jinak platí stejné řádky, i pro šipky dolů, jen po bolusu vždy <b>hned jíst</b>. Když 15 minut po tabletách zase vychází tablety, <b>nejdřív změřit z prstu</b>: pod 4 další 3–4 tablety, 4 a víc bez tablet i bez bolusu a za 10 minut se podívat znovu. Změřit nejde: stejně podle čísla na senzoru. Přesně 4,0 a šipka rovně nebo nahoru: ještě počkat 15 minut a podívat se znovu.</li></ul><div class="al">Při šipce dolů <i class="sp">↘</i><i class="sp">↓</i><i class="sp dv">↓↓</i> platí nejdřív řádky o šipkách.</div></div>`
- +`<div class="gr" style="--c:#8a94a0"><b>Není jisté, že dojí</b>Před jídlem bolus jen na část, zbytek během jídla, podle toho, co opravdu jí.</div>`
- +row('#e0454b','Nad 14 déle než 2 hodiny',['<b>Říct dospělému</b>, zkontrolovat pumpu.',`<b>Bolus na ${ex}</b>.`,'<b>Počkat 15–20 minut.</b> Při dvou šipkách dolů <i class="sp dv">↓↓</i> nečekat.','<b>Jíst.</b>'])
- +`<p class="nt">Postup je stejný jako na stránce „Jdu jíst“. Sestavila ho rodina, lékař ho celý zatím nepotvrdil. Pokud řekne něco jiného, platí jeho pokyn.</p></div>`;
+ +`<div class="gr" style="--c:#8a94a0"><b>Není jisté, že dojí</b>Před jídlem bolus jen na část, zbytek během jídla, podle toho, co opravdu jí.</div></div>`;
 }
 function renderPlate(){
  const tot=plate.reduce((s,p)=>s+p.g,0);
@@ -354,6 +344,7 @@ $('list').addEventListener('input',e=>{if(e.target.id==='w')upd()});
 $('list').addEventListener('keydown',e=>{if(e.target.id==='w'&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
 $('plate').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id==='ptog'){pOpen=!pOpen;renderPlate();return}
+ if(b.dataset.jj){goJist(Math.round(plate.reduce((s,p)=>s+p.g,0)));return}
  if(b.dataset.del){plate.splice(+b.dataset.del,1);save();renderPlate();return}
  if(b.dataset.clr){plate=[];save();renderPlate()}});
 addEventListener('resize',sh);
@@ -418,7 +409,7 @@ $('tvc').addEventListener('click',()=>$('tv').close());
 // „Jdu jíst“: zadání čísla a šipky. Čísla jsou v desetinách: 49 = 4,9. Nic se neukládá.
 const qd=(()=>{
 const DN=['↘','↓','↓↓'];
-let m='s',st='',k=0,at=0,cur=null,tb=false,tt=0,nf=false; // st 'g' = ověření z prstu před dalšími tabletami; st: '' poprvé, 's' po tabletách ze senzoru, 'f' po tabletách z prstu; k = kolikrát už tablety; tb = tablety nebo džus za posledních 60 minut; tt = kdy byly tablety
+let m='s',st='',k=0,at=0,cur=null,tb=false,tt=0,nf=false,pg=0; // pg = gramy z talíře, 0 = bez talíře; st 'g' = ověření z prstu před dalšími tabletami; st: '' poprvé, 's' po tabletách ze senzoru, 'f' po tabletách z prstu; k = kolikrát už tablety; tb = tablety nebo džus za posledních 60 minut; tt = kdy byly tablety
 const num=v=>{v=v.trim().replace(',','.');if(!/^\d{1,2}(\.\d)?$/.test(v))return null;v=Math.round(v*10);return v>=10&&v<=333?v:null};
 const row=(n,a)=>{const d=DN.includes(a);
  if(st){ // kontrola 15 minut po tabletách
@@ -436,7 +427,8 @@ const row=(n,a)=>{const d=DN.includes(a);
  if(n>140)return'dotaz';
  if(d)return n>100&&a!=='↓↓'?'b15d':'hned';
  return n<=60?'b5':n<=100?'b10':'b15'};
-const stp=x=>`<div class="stp">${x.map(([i,b,t])=>`<div><span class="i i-${i}"></span><b>${b}</b>${t||''}</div>`).join('<span class="go" aria-hidden="true">→</span>')}</div>`;
+const bn=()=>pg?`Bolus na ${pg}\u00a0g`:'Bolus na jídlo';
+const stp=x=>`<div class="stp">${x.map(([i,b,t])=>[i,b==='Bolus na jídlo'?bn():b,t]).map(([i,b,t])=>`<div><span class="i i-${i}"></span><b>${b}</b>${t||''}</div>`).join('<span class="go" aria-hidden="true">→</span>')}</div>`;
 const B=['bolus','Bolus na jídlo'],J=['jist','Jíst'],H=['jist','HNED jíst','nečekat'],W=(t,x)=>['cas',t,x],A=['rekni','Řekni dospělému'];
 // c barva, h nadpis, s kroky, p věta, b=1 zadává se bolus
 const X={
@@ -453,7 +445,7 @@ p14:{c:'d',h:'Řekni dospělému',s:[A,['bolus','Zkontrolovat pumpu']],p:'<b>Bol
 hned:{c:'o',h:'Bolus a hned jíst',s:[B,H],b:1},
 b15d:{c:'o',h:'Bolus, počkat a jíst',s:[B,W('Počkat 15 minut'),J],p:'Když mezitím klesne pod 10 a šipka je dál dolů, <b>jíst hned</b>.',b:1},
 b5:{c:'g',h:'Bolus, chvilku počkat a jíst',s:[B,['klin','Počkat jen chvilku','5 – 10 minut'],J],p:'Čím blíž ke 4, tím kratší dobu.',b:1},
-b10:{c:'g',h:'Bolus, počkat a jíst',s:[B,W('Počkat','10 až 15 minut'),J],b:1},
+b10:{c:'g',h:'Bolus, počkat a jíst',s:[B,W('Počkat','10 až 15 minut'),J],p:'Když mezitím šipka začne mířit dolů, <b>jíst hned</b>.',b:1},
 b15:{c:'g',h:'Bolus, počkat a jíst',s:[B,W('Počkat 15 minut'),J],b:1},
 d14:{c:'d',h:'Řekni dospělému',s:[B,W('Počkat','15 až 20 minut'),J],q:'Řekni dospělému a zkontrolovat pumpu. Potom:',b:1},
 d14h:{c:'d',h:'Řekni dospělému',s:[B,H],q:'Řekni dospělému a zkontrolovat pumpu. Potom:',b:1},
@@ -461,7 +453,7 @@ divne:{c:'d',h:'Řekni HNED dospělému',s:[['rekni','Řekni HNED dospělému'],
 // Pumpa nabídne upravit bolus
 const pump=(n,a)=>{let ok;
  if(n<61)ok=1;else if(st||tb)ok=0;else if(n>100)ok=1;else if(!a)ok=0;else ok=!DN.includes(a);
- return `<div class="pb" data-ok="${ok?'ANO':'NE'}">Pumpa nabídne upravit bolus:<strong>${ok?(n<61?'ANO, přijmout menší bolus.':'ANO, přijmout.'):'NE, dát jen bolus na jídlo.'}</strong></div>`};
+ return `<div class="pb" data-ok="${ok?'ANO':'NE'}">Pumpa nabídne upravit bolus:<strong>${ok?(n<61?'ANO, přijmout menší bolus.':'ANO, přijmout.'):`NE, dát jen ${bn().replace('B','b')}.`}</strong></div>`};
 // hvězdička u čekání nebo u „hned jíst“ a pod kartou krátce proč
 const why=(x,a)=>x.s.some(y=>y[0]==='cas'||y[0]==='klin')?'Proč čekat: inzulin dostane náskok a cukr po jídle tolik nevyletí.':DN.includes(a)?'Proč nečekat: cukr už klesá. Čekání po bolusu dává inzulinu náskok, aby cukr po jídle tolik nevyletěl. Hodí se hlavně při šipce rovně nebo nahoru.':st||tb?'Proč nečekat: cukr zvedly tablety a může zase klesnout.':'Proč nečekat: bez šipky nevíme, kam cukr jde.';
 const star=s=>{const i=Math.max(s.findIndex(y=>y[0]==='cas'||y[0]==='klin'),-1),k=i<0?s.findIndex(y=>y[0]==='jist'):i;return s.map((y,j)=>j!==k?y:i<0&&y[2]?[y[0],y[1],y[2]+'\u00a0*']:[y[0],y[1]+'\u00a0*',y[2]])};
@@ -493,8 +485,10 @@ $('qd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
  else if(b.id==='qr')reset()});
 $('qn').addEventListener('input',clr);
 $('qd').addEventListener('submit',e=>{e.preventDefault();const n=get();if(!n)return;$('qn').blur();if(m==='p')go(row(n,''),n,'')});
-return{open(){if(!st||Date.now()-at>36e5)reset()}}})();
-$('jjo').addEventListener('click',()=>{qd.open();$('jj').showModal();$('jj').scrollTop=0});
+// starý výsledek s bolusem po zavření znovu neukazovat, zadat čerstvé číslo
+return{open(g){pg=g;$('qg').hidden=!g;$('qg').textContent=g?`Z talíře: ${g}\u00a0g`:'';if(!st||Date.now()-at>36e5)reset();else if($('qv').querySelector('.pb'))mode(m);else if($('qv').innerHTML)show(...cur)}}})();
+const goJist=g=>{qd.open(g);$('jj').showModal();$('jj').scrollTop=0};
+$('jjo').addEventListener('click',()=>goJist(0));
 $('jjc').addEventListener('click',()=>$('jj').close());
 $('rz').addEventListener('click',e=>{if(e.target===$('rz'))$('rz').close();const b=e.target.closest('[data-d]');if(b){rzM=Math.max(12,Math.min(216,rzM+ +b.dataset.d));rzR()}});
 $('rza').addEventListener('change',e=>{const a=Math.round(num(e.target.value));if(a>=1&&a<=18)rzM=a*12+rzM%12;rzR()});
